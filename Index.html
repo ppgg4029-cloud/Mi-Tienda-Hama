@@ -91,11 +91,15 @@
   .btn-primary{ background:var(--ink); color:#fff; }
   .btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
 
-  /* HERO VISUAL */
+  /* HERO VISUAL (AQUÍ ESTÁN LAS FOTOS AHORA) */
   .hero-visual{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:440px; justify-self:end}
   .tile{
     background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; /* Para que las fotos no se salgan de las esquinas */
     display:grid; place-items:center; aspect-ratio:1; color:var(--ink);
+  }
+  .tile img{
+    width:100%; height:100%; object-fit:cover; /* Hace que la foto llene el cuadro sin deformarse */
   }
   .tile.t1{background:#fff}
   .tile.t2{background:#fff; grid-row:span 2; aspect-ratio:auto}
@@ -266,12 +270,30 @@
         <a href="#como" class="btn btn-ghost">Cómo comprar</a>
       </div>
     </div>
+    
+    <!-- ========================================== -->
+    <!-- AQUÍ ESTÁN LAS FOTOS DE LA PORTADA         -->
+    <!-- Cambia los enlaces "src=" por tus fotos    -->
+    <!-- ========================================== -->
     <div class="hero-visual">
-      <div class="tile t1"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
-      <div class="tile t2"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></div>
-      <div class="tile t3"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
-      <div class="tile t4"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></div>
+      <div class="tile t1">
+        <!-- FOTO 1 -->
+        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 1">
+      </div>
+      <div class="tile t2">
+        <!-- FOTO 2 (Esta es la que ocupa el doble de alto) -->
+        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 2">
+      </div>
+      <div class="tile t3">
+        <!-- FOTO 3 -->
+        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 3">
+      </div>
+      <div class="tile t4">
+        <!-- FOTO 4 -->
+        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 4">
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -350,7 +372,7 @@
 
 <script>
   // ==========================================
-  // TUS DATOS CONFIGURADOS
+  // CONFIGURACIÓN
   // ==========================================
   var CONFIG = {
     whatsapp: "527225645446", 
@@ -358,7 +380,7 @@
     nombreTienda: "Hama Studio"
   };
 
-  // TUS PRODUCTOS CON TU FOTO
+  // TUS PRODUCTOS (Puedes agregar más copiando y pegando)
   var PRODUCTOS = [
     { id:"p1", nombre:"Set Completo de Figuras", categoria:"Sets", precio:350, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true },
     { id:"p2", nombre:"Pikachu y Charmander", categoria:"Pokémon", precio:150, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true },
@@ -411,128 +433,4 @@
           '<span class="cat">' + p.categoria + '</span>' +
           '<h3>' + p.nombre + '</h3>' +
           '<div class="price">' + money(p.precio) + '</div>' +
-          '<button class="add" data-id="' + p.id + '" ' + (p.stock ? "" : "disabled") + '>' +
-            (p.stock ? "Agregar al carrito" : "Agotado") +
-          '</button>' +
-        '</div>' +
-      '</article>';
-    }).join("");
-  }
-
-  grid.addEventListener("click", function(e) {
-    var b = e.target.closest(".add");
-    if(!b || b.disabled) return;
-    agregar(b.dataset.id);
-  });
-
-  function agregar(id){
-    var p = PRODUCTOS.find(function(x) { return x.id === id; });
-    var item = carrito.find(function(i) { return i.id === id; });
-    if(item) item.qty++;
-    else carrito.push({ id: id, qty: 1 });
-    guardar(); renderCarrito();
-    toast('✓ ' + p.nombre + ' agregado');
-  }
-
-  function cambiarQty(id, delta){
-    var item = carrito.find(function(i) { return i.id === id; });
-    if(!item) return;
-    item.qty += delta;
-    if(item.qty <= 0) carrito = carrito.filter(function(i) { return i.id !== id; });
-    guardar(); renderCarrito();
-  }
-
-  var itemsEl = $("#items"), totalEl = $("#total"), badgeEl = $("#badge"), sendBtn = $("#sendWA");
-
-  function renderCarrito(){
-    var unidades = 0;
-    for(var i=0; i<carrito.length; i++){ unidades += carrito[i].qty; }
-    
-    badgeEl.textContent = unidades;
-    badgeEl.style.display = unidades ? "grid" : "none";
-
-    if(carrito.length === 0){
-      itemsEl.innerHTML = '<p class="empty"><span class="big">🛒</span>Tu carrito está vacío.<br>Agrega una figura.</p>';
-      totalEl.textContent = money(0);
-      sendBtn.disabled = true;
-      return;
-    }
-
-    var total = 0;
-    var html = "";
-    for(var j=0; j<carrito.length; j++){
-      var item = carrito[j];
-      var p = PRODUCTOS.find(function(x) { return x.id === item.id; });
-      if(p){
-        total += p.precio * item.qty;
-        var imagen = p.img ? '<img src="' + p.img + '">' : '<span>🧩</span>';
-        html += '<div class="item">' +
-          '<div class="mini">' + imagen + '</div>' +
-          '<div class="info">' +
-            '<strong>' + p.nombre + '</strong>' +
-            '<small>' + money(p.precio) + ' c/u</small>' +
-            '<div class="qty">' +
-              '<button data-id="' + p.id + '" data-d="-1">−</button>' +
-              '<span>' + item.qty + '</span>' +
-              '<button data-id="' + p.id + '" data-d="1">+</button>' +
-            '</div>' +
-          '</div>' +
-          '<strong>' + money(p.precio * item.qty) + '</strong>' +
-        '</div>';
-      }
-    }
-    
-    itemsEl.innerHTML = html;
-    totalEl.textContent = money(total);
-    sendBtn.disabled = false;
-  }
-
-  itemsEl.addEventListener("click", function(e) {
-    var b = e.target.closest("button[data-d]");
-    if(!b) return;
-    cambiarQty(b.dataset.id, parseInt(b.dataset.d));
-  });
-
-  var overlay = $("#overlay"), drawer = $("#drawer");
-  var abrir = function() { drawer.classList.add("open"); overlay.classList.add("open"); };
-  var cerrar = function() { drawer.classList.remove("open"); overlay.classList.remove("open"); };
-  
-  $("#openCart").onclick = abrir;
-  $("#closeCart").onclick = cerrar;
-  overlay.onclick = cerrar;
-
-  sendBtn.addEventListener("click", function() {
-    if(carrito.length === 0) return;
-    var total = 0;
-    var lineas = [];
-    
-    for(var i=0; i<carrito.length; i++){
-      var item = carrito[i];
-      var p = PRODUCTOS.find(function(x) { return x.id === item.id; });
-      if(p){
-        var sub = p.precio * item.qty;
-        total += sub;
-        lineas.push('• ' + item.qty + ' x ' + p.nombre + ' — ' + money(sub));
-      }
-    }
-
-    var texto = '¡Hola ' + CONFIG.nombreTienda + '! Quiero hacer este pedido:\n\n' + lineas.join('\n') + '\n\nTotal: ' + money(total);
-    window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto), '_blank');
-  });
-
-  var toastTimer;
-  function toast(msg){
-    var t = $("#toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2000);
-  }
-
-  $("#year").textContent = new Date().getFullYear();
-  $("#waLink").href = 'https://wa.me/' + CONFIG.whatsapp;
-  renderCatalogo();
-  renderCarrito();
-</script>
-</body>
-</html>
+          '<button class="add" onclick="agregarAlCarrito(\'' + p.id + '\')">Agregar al carrito</button>
