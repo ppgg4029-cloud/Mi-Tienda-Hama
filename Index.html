@@ -91,20 +91,21 @@
   .btn-primary{ background:var(--ink); color:#fff; }
   .btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
 
-  /* HERO VISUAL (AQUÍ ESTÁN LAS FOTOS AHORA) */
-  .hero-visual{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:440px; justify-self:end}
-  .tile{
-    background:var(--bg-soft); border:1px solid var(--line); border-radius:var(--radius);
-    overflow:hidden; /* Para que las fotos no se salgan de las esquinas */
-    display:grid; place-items:center; aspect-ratio:1; color:var(--ink);
+  /* NUEVO RECUADRO NEGRO DE LA PORTADA */
+  .hero-visual{
+    background-color:#111111; 
+    border-radius:28px; 
+    width:100%; 
+    min-height:380px; 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    justify-content:center; 
+    color:#ffffff; 
+    padding:40px 30px; 
+    text-align:center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
   }
-  .tile img{
-    width:100%; height:100%; object-fit:cover; /* Hace que la foto llene el cuadro sin deformarse */
-  }
-  .tile.t1{background:#fff}
-  .tile.t2{background:#fff; grid-row:span 2; aspect-ratio:auto}
-  .tile.t3{background:#fff}
-  .tile.t4{background:#fff}
 
   /* SECTION HEADERS */
   .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:40px; flex-wrap:wrap}
@@ -220,7 +221,7 @@
 
   @media(max-width:880px){
     .hero-inner{grid-template-columns:1fr; gap:40px}
-    .hero-visual{justify-self:center; max-width:360px}
+    .hero-visual{min-height:250px; padding:30px 20px;}
     .nav-links{display:none}
     .contact-card{grid-template-columns:1fr; padding:40px 28px; text-align:center}
     .contact-visual{display:none}
@@ -271,27 +272,16 @@
       </div>
     </div>
     
-    <!-- ========================================== -->
-    <!-- AQUÍ ESTÁN LAS FOTOS DE LA PORTADA         -->
-    <!-- Cambia los enlaces "src=" por tus fotos    -->
-    <!-- ========================================== -->
+    <!-- NUEVO RECUADRO NEGRO -->
     <div class="hero-visual">
-      <div class="tile t1">
-        <!-- FOTO 1 -->
-        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 1">
-      </div>
-      <div class="tile t2">
-        <!-- FOTO 2 (Esta es la que ocupa el doble de alto) -->
-        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 2">
-      </div>
-      <div class="tile t3">
-        <!-- FOTO 3 -->
-        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 3">
-      </div>
-      <div class="tile t4">
-        <!-- FOTO 4 -->
-        <img src="https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg" alt="Figura Hama 4">
-      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 20px; opacity: 0.9;">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; margin-bottom: 12px; color: #ffffff;">¡Hazlo llavero!</h3>
+      <p style="font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 20px; max-width: 250px;">Si quieres que tu figura tenga argolla para llavero, tiene un costo extra de solo <strong>$5 MXN</strong>.</p>
+      <span style="background: #ffffff; color: #111; padding: 8px 16px; border-radius: 99px; font-weight: bold; font-size: 0.85rem;">Pídelo por WhatsApp</span>
     </div>
 
   </div>
@@ -380,13 +370,12 @@
     nombreTienda: "Hama Studio"
   };
 
-  // TUS PRODUCTOS (Puedes agregar más copiando y pegando)
+  // TUS PRODUCTOS ACTUALIZADOS CON TUS NOMBRES Y PRECIOS
   var PRODUCTOS = [
-    { id:"p1", nombre:"Set Completo de Figuras", categoria:"Sets", precio:350, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true },
-    { id:"p2", nombre:"Pikachu y Charmander", categoria:"Pokémon", precio:150, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true },
-    { id:"p3", nombre:"Squirtle", categoria:"Pokémon", precio:80, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true },
-    { id:"p4", nombre:"Gatito con moño", categoria:"Personajes", precio:100, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true },
-    { id:"p5", nombre:"Figuras Grandes", categoria:"Personalizado", precio:250, img:"https://i.postimg.cc/k5kFSyZq/IMG-20260928-WA0009.jpg", stock:true }
+    { id:"p1", nombre:"Hello Kitty en moto", categoria:"Sanrio", precio:250, img:"https://i.postimg.cc/Dfx0FLk1/IMG-20261129-220040.jpg", stock:true },
+    { id:"p2", nombre:"Marii", categoria:"Videojuegos", precio:60, img:"https://i.postimg.cc/d0RQfTj1/IMG-20261129-220100.jpg", stock:true },
+    { id:"p3", nombre:"Hello Kitty", categoria:"Sanrio", precio:50, img:"https://i.postimg.cc/TPj2sWJR/IMG-20261129-220111.jpg", stock:true },
+    { id:"p4", nombre:"Esfera con fantasma", categoria:"Personajes", precio:30, img:"https://i.postimg.cc/sX9B5NNh/IMG-20261129-220017.jpg", stock:true }
   ];
 
   var $ = function(s) { return document.querySelector(s); };
@@ -433,4 +422,18 @@
           '<span class="cat">' + p.categoria + '</span>' +
           '<h3>' + p.nombre + '</h3>' +
           '<div class="price">' + money(p.precio) + '</div>' +
-          '<button class="add" onclick="agregarAlCarrito(\'' + p.id + '\')">Agregar al carrito</button>
+          '<button class="add" onclick="agregarAlCarrito(\'' + p.id + '\')">Agregar al carrito</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  // LÓGICA DEL CARRITO
+  function agregarAlCarrito(id) {
+    var producto = PRODUCTOS.find(function(p) { return p.id === id; });
+    var itemEnCarrito = carrito.find(function(item) { return item.id === id; });
+
+    if (itemEnCarrito) {
+      itemEnCarrito.cantidad++;
+    } else {
+      carrito.pu
