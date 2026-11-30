@@ -115,11 +115,10 @@
   /* FILTROS */
   .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px}
   .chip{
-    border:1px solid var(--line); background:#fff; color:var(--ink-soft);
-    padding:9px 18px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--ink); background:var(--ink); color:#fff;
+    padding:9px 18px; border-radius:999px;
     font-size:.86rem; font-weight:600;
   }
-  .chip.active{background:var(--ink); color:#fff; border-color:var(--ink)}
 
   /* CATALOGO */
   #catalogo{padding:80px 0}
@@ -133,16 +132,17 @@
     background:var(--bg-soft); position:relative; overflow:hidden;
   }
   .thumb img{width:100%; height:100%; object-fit:cover;}
-  .card-body{padding:18px 20px 22px; display:flex; flex-direction:column; gap:6px; flex:1}
-  .card .cat{font-size:.7rem; color:var(--muted); text-transform:uppercase; font-weight:700;}
-  .card h3{font-size:1.05rem; font-weight:600; margin:2px 0}
-  .price{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:1.25rem; margin-top:auto; color:var(--ink)}
+  
+  /* Ajustamos la tarjeta para que se vea bien sin el nombre */
+  .card-body{padding:20px; display:flex; flex-direction:column; gap:16px; flex:1; justify-content: center;}
+  .price{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.6rem; color:var(--ink); text-align:center;}
   .add{
-    margin-top:12px; border:none; cursor:pointer;
+    border:none; cursor:pointer;
     background:var(--ink); color:#fff;
-    padding:12px; border-radius:14px; font-weight:600; font-size:.88rem;
+    padding:14px; border-radius:14px; font-weight:600; font-size:.9rem;
+    transition: opacity 0.2s;
   }
-  .add:disabled{background:#eee; color:#aaa; cursor:not-allowed}
+  .add:hover { opacity: 0.8; }
 
   /* CÓMO COMPRAR */
   #como{padding:80px 0; background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
@@ -199,7 +199,6 @@
   .item .mini img{width:100%; height:100%; object-fit:cover}
   .item .info{flex:1; min-width:0}
   .item .info strong{display:block; font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .item .info small{color:var(--muted); font-size:.8rem}
   .qty{display:flex; align-items:center; gap:8px; margin-top:8px}
   .qty button{width:26px; height:26px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-weight:700;}
   .qty span{min-width:22px; text-align:center; font-size:.9rem; font-weight:700}
@@ -219,7 +218,7 @@
   }
   .toast.show{transform:translate(-50%,0)}
 
-  /* AJUSTES PARA MÓVILES (Para que se vea perfecto) */
+  /* AJUSTES PARA MÓVILES */
   @media(max-width:880px){
     .hero-inner{grid-template-columns:1fr; gap:40px}
     .hero-visual{min-height:250px; padding:30px 20px;}
@@ -229,10 +228,9 @@
     .contact-links{text-align:left}
   }
   @media(max-width:600px){
-    .grid{grid-template-columns:repeat(2, 1fr); gap:12px} /* Fuerza 2 columnas en celular */
-    .card-body{padding:12px}
-    .card h3{font-size:0.95rem; line-height: 1.2;}
-    .price{font-size:1.1rem; margin-top: 8px;}
+    .grid{grid-template-columns:repeat(2, 1fr); gap:12px}
+    .card-body{padding:12px; gap: 10px;}
+    .price{font-size:1.3rem;}
     .add{padding:10px; font-size:0.8rem; border-radius: 10px;}
   }
   @media(max-width:480px){
@@ -301,7 +299,11 @@
         <p>Todo está planchado y armado a mano. ¿No ves el personaje que quieres? Podemos hacerlo a pedido.</p>
       </div>
     </div>
-    <div class="filters" id="filters"></div>
+    
+    <div class="filters">
+      <button class="chip">Todos</button>
+    </div>
+
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -376,12 +378,12 @@
     nombreTienda: "Hama Studio"
   };
 
-  // TUS PRODUCTOS ACTUALIZADOS (Marii cambiado a Mario)
+  // TUS PRODUCTOS (Solo fotos y precios, sin nombres)
   var PRODUCTOS = [
-    { id:"p1", nombre:"Hello Kitty en moto", categoria:"Sanrio", precio:250, img:"https://i.postimg.cc/Dfx0FLk1/IMG-20261129-220040.jpg", stock:true },
-    { id:"p2", nombre:"Mario", categoria:"Videojuegos", precio:60, img:"https://i.postimg.cc/d0RQfTj1/IMG-20261129-220100.jpg", stock:true },
-    { id:"p3", nombre:"Hello Kitty", categoria:"Sanrio", precio:50, img:"https://i.postimg.cc/TPj2sWJR/IMG-20261129-220111.jpg", stock:true },
-    { id:"p4", nombre:"Esfera con fantasma", categoria:"Personajes", precio:30, img:"https://i.postimg.cc/sX9B5NNh/IMG-20261129-220017.jpg", stock:true }
+    { id:"p1", precio:250, img:"https://i.postimg.cc/Dfx0FLk1/IMG-20261129-220040.jpg" },
+    { id:"p2", precio:60, img:"https://i.postimg.cc/d0RQfTj1/IMG-20261129-220100.jpg" },
+    { id:"p3", precio:50, img:"https://i.postimg.cc/TPj2sWJR/IMG-20261129-220111.jpg" },
+    { id:"p4", precio:30, img:"https://i.postimg.cc/sX9B5NNh/IMG-20261129-220017.jpg" }
   ];
 
   var $ = function(s) { return document.querySelector(s); };
@@ -389,44 +391,13 @@
   var carrito = JSON.parse(localStorage.getItem("hs_carrito") || "[]");
   var guardar = function() { localStorage.setItem("hs_carrito", JSON.stringify(carrito)); };
 
-  var grid = $("#grid"), filtersEl = $("#filters");
-  var filtroActivo = "Todos";
-
-  var categorias = ["Todos"];
-  for(var i=0; i<PRODUCTOS.length; i++) {
-    if(categorias.indexOf(PRODUCTOS[i].categoria) === -1) {
-      categorias.push(PRODUCTOS[i].categoria);
-    }
-  }
-
-  filtersEl.innerHTML = categorias.map(function(c) {
-    return '<button class="chip ' + (c === "Todos" ? "active" : "") + '" data-cat="' + c + '">' + c + '</button>';
-  }).join("");
-
-  filtersEl.addEventListener("click", function(e) {
-    var b = e.target.closest(".chip");
-    if(!b) return;
-    filtroActivo = b.dataset.cat;
-    var chips = document.querySelectorAll(".chip");
-    for(var j=0; j<chips.length; j++){
-      chips[j].classList.remove("active");
-    }
-    b.classList.add("active");
-    renderCatalogo();
-  });
+  var grid = $("#grid");
 
   function renderCatalogo(){
-    var lista = PRODUCTOS.filter(function(p) { 
-      return filtroActivo === "Todos" || p.categoria === filtroActivo; 
-    });
-
-    grid.innerHTML = lista.map(function(p) {
-      var imagen = p.img ? '<img src="' + p.img + '" alt="' + p.nombre + '">' : '<span>🧩</span>';
+    grid.innerHTML = PRODUCTOS.map(function(p) {
       return '<article class="card">' +
-        '<div class="thumb">' + imagen + '</div>' +
+        '<div class="thumb"><img src="' + p.img + '" alt="Figura Hama Beads"></div>' +
         '<div class="card-body">' +
-          '<span class="cat">' + p.categoria + '</span>' +
-          '<h3>' + p.nombre + '</h3>' +
           '<div class="price">' + money(p.precio) + '</div>' +
           '<button class="add" onclick="agregarAlCarrito(\'' + p.id + '\')">Agregar al carrito</button>' +
         '</div>' +
@@ -436,7 +407,7 @@
 
   // LÓGICA DEL CARRITO
   function agregarAlCarrito(id) {
-  var producto = PRODUCTOS.find(function(p) { return p.id === id; });
+    var producto = PRODUCTOS.find(function(p) { return p.id === id; });
     var itemEnCarrito = carrito.find(function(item) { return item.id === id; });
 
     if (itemEnCarrito) {
@@ -444,7 +415,6 @@
     } else {
       carrito.push({ 
         id: producto.id, 
-        nombre: producto.nombre, 
         precio: producto.precio, 
         img: producto.img, 
         cantidad: 1 
@@ -452,7 +422,7 @@
     }
     guardar();
     actualizarUI();
-    mostrarToast("¡" + producto.nombre + " agregado!");
+    mostrarToast("¡Figura agregada!");
   }
 
   function cambiarCantidad(id, delta) {
@@ -484,8 +454,7 @@
         return '<div class="item">' +
           '<div class="mini"><img src="' + (item.img || '') + '" alt=""></div>' +
           '<div class="info">' +
-            '<strong>' + item.nombre + '</strong>' +
-            '<small>' + money(item.precio) + '</small>' +
+            '<strong>Figura de ' + money(item.precio) + '</strong>' +
             '<div class="qty">' +
               '<button onclick="cambiarCantidad(\'' + item.id + '\', -1)">-</button>' +
               '<span>' + item.cantidad + '</span>' +
@@ -524,7 +493,7 @@
     var mensaje = "¡Hola " + CONFIG.nombreTienda + "! 👋 Quiero hacer el siguiente pedido:\n\n";
     
     carrito.forEach(function(item) {
-      mensaje += "🔹 " + item.cantidad + "x " + item.nombre + " - " + money(item.precio * item.cantidad) + "\n";
+      mensaje += "🔹 " + item.cantidad + "x Figura de " + money(item.precio) + " - " + money(item.precio * item.cantidad) + "\n";
     });
     
     var total = carrito.reduce(function(sum, item) { return sum + (item.precio * item.cantidad); }, 0);
