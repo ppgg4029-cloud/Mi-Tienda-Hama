@@ -91,7 +91,7 @@
   .btn-primary{ background:var(--ink); color:#fff; }
   .btn-ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
 
-  /* NUEVO RECUADRO NEGRO DE LA PORTADA */
+  /* RECUADRO NEGRO */
   .hero-visual{
     background-color:#111111; 
     border-radius:28px; 
@@ -219,6 +219,7 @@
   }
   .toast.show{transform:translate(-50%,0)}
 
+  /* AJUSTES PARA MÓVILES (Para que se vea perfecto) */
   @media(max-width:880px){
     .hero-inner{grid-template-columns:1fr; gap:40px}
     .hero-visual{min-height:250px; padding:30px 20px;}
@@ -227,10 +228,16 @@
     .contact-visual{display:none}
     .contact-links{text-align:left}
   }
+  @media(max-width:600px){
+    .grid{grid-template-columns:repeat(2, 1fr); gap:12px} /* Fuerza 2 columnas en celular */
+    .card-body{padding:12px}
+    .card h3{font-size:0.95rem; line-height: 1.2;}
+    .price{font-size:1.1rem; margin-top: 8px;}
+    .add{padding:10px; font-size:0.8rem; border-radius: 10px;}
+  }
   @media(max-width:480px){
     .hero{padding:48px 0 56px}
     #catalogo,#como,#contacto{padding:56px 0}
-    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px}
     .contact-card{padding:32px 22px; border-radius:24px}
   }
 </style>
@@ -272,7 +279,6 @@
       </div>
     </div>
     
-    <!-- NUEVO RECUADRO NEGRO -->
     <div class="hero-visual">
       <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 20px; opacity: 0.9;">
         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
@@ -370,10 +376,10 @@
     nombreTienda: "Hama Studio"
   };
 
-  // TUS PRODUCTOS ACTUALIZADOS CON TUS NOMBRES Y PRECIOS
+  // TUS PRODUCTOS ACTUALIZADOS (Marii cambiado a Mario)
   var PRODUCTOS = [
     { id:"p1", nombre:"Hello Kitty en moto", categoria:"Sanrio", precio:250, img:"https://i.postimg.cc/Dfx0FLk1/IMG-20261129-220040.jpg", stock:true },
-    { id:"p2", nombre:"Marii", categoria:"Videojuegos", precio:60, img:"https://i.postimg.cc/d0RQfTj1/IMG-20261129-220100.jpg", stock:true },
+    { id:"p2", nombre:"Mario", categoria:"Videojuegos", precio:60, img:"https://i.postimg.cc/d0RQfTj1/IMG-20261129-220100.jpg", stock:true },
     { id:"p3", nombre:"Hello Kitty", categoria:"Sanrio", precio:50, img:"https://i.postimg.cc/TPj2sWJR/IMG-20261129-220111.jpg", stock:true },
     { id:"p4", nombre:"Esfera con fantasma", categoria:"Personajes", precio:30, img:"https://i.postimg.cc/sX9B5NNh/IMG-20261129-220017.jpg", stock:true }
   ];
@@ -430,10 +436,109 @@
 
   // LÓGICA DEL CARRITO
   function agregarAlCarrito(id) {
-    var producto = PRODUCTOS.find(function(p) { return p.id === id; });
+  var producto = PRODUCTOS.find(function(p) { return p.id === id; });
     var itemEnCarrito = carrito.find(function(item) { return item.id === id; });
 
     if (itemEnCarrito) {
       itemEnCarrito.cantidad++;
     } else {
-      carrito.pu
+      carrito.push({ 
+        id: producto.id, 
+        nombre: producto.nombre, 
+        precio: producto.precio, 
+        img: producto.img, 
+        cantidad: 1 
+      });
+    }
+    guardar();
+    actualizarUI();
+    mostrarToast("¡" + producto.nombre + " agregado!");
+  }
+
+  function cambiarCantidad(id, delta) {
+    var item = carrito.find(function(i) { return i.id === id; });
+    if (!item) return;
+    item.cantidad += delta;
+    if (item.cantidad <= 0) {
+      carrito = carrito.filter(function(i) { return i.id !== id; });
+    }
+    guardar();
+    actualizarUI();
+  }
+
+  function actualizarUI() {
+    var badge = $("#badge");
+    var itemsEl = $("#items");
+    var totalEl = $("#total");
+    var sendWA = $("#sendWA");
+
+    var totalArticulos = carrito.reduce(function(sum, item) { return sum + item.cantidad; }, 0);
+    badge.textContent = totalArticulos;
+
+    if (carrito.length === 0) {
+      itemsEl.innerHTML = '<div class="empty"><span class="big">🛒</span>Tu carrito está vacío.<br>¡Agrega algunas figuras!</div>';
+      totalEl.textContent = "$0";
+      sendWA.disabled = true;
+    } else {
+      itemsEl.innerHTML = carrito.map(function(item) {
+        return '<div class="item">' +
+          '<div class="mini"><img src="' + (item.img || '') + '" alt=""></div>' +
+          '<div class="info">' +
+            '<strong>' + item.nombre + '</strong>' +
+            '<small>' + money(item.precio) + '</small>' +
+            '<div class="qty">' +
+              '<button onclick="cambiarCantidad(\'' + item.id + '\', -1)">-</button>' +
+              '<span>' + item.cantidad + '</span>' +
+              '<button onclick="cambiarCantidad(\'' + item.id + '\', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      var total = carrito.reduce(function(sum, item) { return sum + (item.precio * item.cantidad); }, 0);
+      totalEl.textContent = money(total);
+      sendWA.disabled = false;
+    }
+  }
+
+  // UI DEL CARRITO (ABRIR/CERRAR)
+  var overlay = $("#overlay"), drawer = $("#drawer");
+  $("#openCart").onclick = function() { overlay.classList.add("open"); drawer.classList.add("open"); };
+  $("#closeCart").onclick = function() { overlay.classList.remove("open"); drawer.classList.remove("open"); };
+  overlay.onclick = function() { overlay.classList.remove("open"); drawer.classList.remove("open"); };
+
+  // TOAST
+  var toastTimeout;
+  function mostrarToast(msg) {
+    var toast = $("#toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(function() { toast.classList.remove("show"); }, 2500);
+  }
+
+  // ENVIAR POR WHATSAPP
+  $("#sendWA").onclick = function() {
+    if (carrito.length === 0) return;
+    
+    var mensaje = "¡Hola " + CONFIG.nombreTienda + "! 👋 Quiero hacer el siguiente pedido:\n\n";
+    
+    carrito.forEach(function(item) {
+      mensaje += "🔹 " + item.cantidad + "x " + item.nombre + " - " + money(item.precio * item.cantidad) + "\n";
+    });
+    
+    var total = carrito.reduce(function(sum, item) { return sum + (item.precio * item.cantidad); }, 0);
+    mensaje += "\n*Total:* " + money(total) + "\n\n¿Me confirmas el costo de envío? 😊";
+
+    var url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+  };
+
+  // INICIALIZAR
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderCatalogo();
+  actualizarUI();
+
+</script>
+</body>
+</html>
